@@ -114,6 +114,66 @@ python3 mitchell1_agent.py tools     # list Cotlet.dev tools
 python3 mitchell1_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in Mitchell 1 ProDemand
+
+These are real jobs Mitchell 1 ProDemand users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in Mitchell 1 ProDemand account.
+
+### Estimates and labor times
+
+#### Can ChatGPT or Claude build an estimate in Mitchell 1 ProDemand with labor, parts and fluids for me?
+
+Yes. With Cotlet, ChatGPT or Claude opens the Estimate Guide in your signed-in ProDemand account, picks the vehicle and job, reads labor time, parts and fluids, and works out the total at the labor rate you give it.
+
+Ask your agent: "Build a ProDemand estimate for a 2018 Ford F-150 water pump with labor time, parts and fluids, and give me the total at 140 dollars an hour."
+
+As an API endpoint: Yes. Do the estimate once with your agent in Cotlet and save it as an endpoint that takes a vehicle and a job, then call it from n8n, Make or a script.
+
+#### Can ChatGPT or Claude compare book time in Mitchell 1 ProDemand with other sources for me?
+
+Yes. With Cotlet, your agent looks up each job in the Labor Times section of your signed-in ProDemand account and lists the time next to the figure you give it from another guide. It flags every gap above the limit you set.
+
+Ask your agent: "For these jobs, list the ProDemand labor time next to the time I give you from another guide and flag differences over 0.5 hours."
+
+As an API endpoint: Yes. Save the comparison as an endpoint in Cotlet that takes a job list and returns the gaps as JSON, then call it from n8n, Make or a script.
+
+### Repair information
+
+#### Can ChatGPT or Claude list the TSBs, campaigns and recalls for a car in Mitchell 1 ProDemand?
+
+Yes. With Cotlet, your agent enters the VIN in your signed-in ProDemand account, opens the technical bulletins in 1Search Plus and lists TSBs, campaigns and recalls newest first, one line each.
+
+Ask your agent: "List the TSBs, campaigns and recalls for this VIN in ProDemand, newest first, one line each."
+
+As an API endpoint: Yes. Save the lookup as an endpoint in Cotlet that takes a VIN and returns the list as JSON, then call it from n8n, Make or a script.
+
+#### Can ChatGPT or Claude open a wiring diagram in Mitchell 1 ProDemand and explain what the symbols mean?
+
+Yes. With Cotlet, your agent opens Wiring Diagrams in your signed-in ProDemand account, finds the circuit for your car, downloads the diagram and explains the symbols you name in plain words.
+
+Ask your agent: "Open the wiring diagram for the cooling fan circuit on this car, download it, and explain symbols S309 and S310."
+
+#### Can ChatGPT or Claude give me fluid capacities and the maintenance schedule for a car from Mitchell 1 ProDemand?
+
+Yes. With Cotlet, your agent opens the fluid capacities and maintenance pages for the vehicle in your signed-in ProDemand account and gathers all fluid types, capacities and the items due at the mileage you name into one list.
+
+Ask your agent: "For this vehicle, give me all fluid types and capacities on one page and the maintenance items due at 60,000 miles."
+
+As an API endpoint: Yes. Save the lookup as an endpoint in Cotlet that takes a vehicle and returns capacities as JSON, then call it from n8n, Make or a script.
+
+### Billing and licenses
+
+#### Can ChatGPT or Claude check my Mitchell 1 ProDemand billing against the bank for me?
+
+Yes. With Cotlet, your agent opens My Bill Login in your signed-in Mitchell 1 account and lists the statements for the months you name, which months show as unpaid and the payment dates. It only reads and never pays anything.
+
+Ask your agent: "List the Mitchell 1 statements for the last 6 months, which months show as unpaid, and the payment dates. Do not pay anything."
+
+#### Can ChatGPT or Claude show seats and licenses per location in Mitchell 1 ProDemand?
+
+Yes. With Cotlet, your agent reads the account and bill pages in your signed-in Mitchell 1 account and lists, for each shop location, whether the ProDemand license is active, how many users it has and what you pay. It only reads.
+
+Ask your agent: "Which of my shop locations have an active ProDemand license, how many users on each, and what do we pay per location?"
+
 ## Questions from Mitchell 1 ProDemand users
 
 **Does Mitchell 1 ProDemand have an API?**
